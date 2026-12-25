@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--shell:#df7df2;--trim:#1f0526">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giovanni Mancini, game developer</title>
   <meta name="description" content="Giovanni Mancini is a game developer in Milan. Eight games made in Unity and Unreal Engine, with C#, C++ and Blueprints: 2D, 3D, VR and AR.">
   <meta name="author" content="Giovanni Mancini">
-  <meta name="theme-color" content="#f4bd0f">
+  <meta name="theme-color" content="#df7df2">
   <link rel="canonical" href="https://www.giovannimancini.it/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.giovannimancini.it/">
@@ -14,453 +14,393 @@
   <meta property="og:description" content="Eight games made in Unity and Unreal Engine.">
   <meta property="og:image" content="https://www.giovannimancini.it/assets/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/images/avatar.ico">
+  <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.view[hidden]{display:block!important;position:static!important}.views{overflow-y:auto}</style></noscript>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Giovanni Mancini","jobTitle":"Game Developer","url":"https://www.giovannimancini.it/","email":"mailto:giovannimancini.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Milan","addressCountry":"IT"},"sameAs":["https://github.com/giovannimancinidev","https://www.linkedin.com/in/giovanni-mancini-1b17a6244/"]}
   </script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to the games</a>
+<div class="console">
+  <i class="board left"></i><i class="board right"></i>
 
   <header>
-    <a class="logo" href="#top" aria-label="Giovanni Mancini, back to top"></a>
+    <h1>Giovanni Mancini</h1>
+    <p>Game developer <span>in Milan</span></p>
+  </header>
+
+  <main class="screen">
     <nav aria-label="Main">
-      <a href="#work">Games</a>
+      <a href="#games" aria-current="page">Games</a>
+      <a href="#showreel">Showreel</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a class="cv" href="assets/cv/GIOVANNI_MANCINI_CV.pdf" target="_blank">CV</a>
     </nav>
-  </header>
 
-  <main id="top">
+    <div class="views">
 
-    <section class="hero">
-      <h1>Giovanni Mancini</h1>
-      <div class="intro">
-        <p>Game developer in Milan. I make games in Unity and Unreal Engine: 2D, 3D, VR and AR.</p>
-        <p class="btns">
-          <a class="btn" href="#showreel" data-play>Watch the showreel</a>
-          <a class="btn line" href="assets/cv/GIOVANNI_MANCINI_CV.pdf" target="_blank">Download CV</a>
-        </p>
-      </div>
+      <!-- Home: the cartridges. To add a game, copy one .cart here and one .game section below. -->
+      <section class="view home" id="games" aria-label="Games">
+        <a class="stage" href="#cinder-city" tabindex="-1" aria-hidden="true"><img src="assets/games/cinder-city-1.webp" alt="" style="object-position:50% 100%" fetchpriority="high"></a>
+        <div class="info">
+          <div aria-live="polite">
+            <h2>Cinder City</h2>
+            <p><span>A hand-drawn point-and-click adventure set in an underground city.</span> <small>Unity, 2021</small></p>
+          </div>
+          <a class="btn open" href="#cinder-city">Open</a>
+        </div>
+        <div class="carts">
+          <a class="cart" href="#cinder-city" aria-label="Cinder City, Unity, 2021" data-name="Cinder City" data-line="A hand-drawn point-and-click adventure set in an underground city." data-meta="Unity, 2021" data-src="assets/games/cinder-city-1.webp" data-alt="A boy in an orange coat in his purple bedroom" data-pos="50% 100%" style="--bg:#df7df2;--ink:#1f0526">
+            <img src="assets/games/cinder-city-label.webp" width="320" height="240" alt=""><small>Unity</small>
+          </a>
+          <a class="cart" href="#the-unknown-project" aria-label="The Unknown Project, Unreal Engine 5, 2022" data-name="The Unknown Project" data-line="An action adventure that puts you inside agnosia, a neurological condition." data-meta="Unreal Engine 5, 2022" data-src="assets/games/the-unknown-project-1.webp" data-alt="Ashlee, a red-haired woman, stands in a concrete hall with an armoured figure behind her" data-pos="56% 50%" style="--bg:#c3c7c1;--ink:#121512">
+            <img src="assets/games/the-unknown-project-label.webp" width="320" height="240" alt=""><small>Unreal</small>
+          </a>
+          <a class="cart" href="#rinos-diner-crime" aria-label="Rino's Diner Crime, Unreal Engine 4, 2022" data-name="Rino's Diner Crime" data-line="Cook for a mob boss at gunpoint, one quick-time event at a time." data-meta="Unreal Engine 4, 2022" data-src="assets/games/rinos-diner-crime-2.webp" data-alt="The boy cooks with two guns pointed at him while a quick-time bar runs" data-pos="50% 50%" style="--bg:#c2121c;--ink:#ffffff">
+            <img src="assets/games/rinos-diner-crime-label.webp" width="320" height="240" alt=""><small>Unreal</small>
+          </a>
+          <a class="cart" href="#great-kyle-escape" aria-label="Great Kyle Escape, Unity, 2022" data-name="Great Kyle Escape" data-line="An infinite runner that reacts to music, played with an Arduino controller." data-meta="Unity, 2022" data-src="assets/games/great-kyle-escape-2.webp" data-alt="Kyle runs down a blue-lit city street" data-pos="50% 94%" style="--bg:#1c303c;--ink:#ffffff">
+            <img src="assets/games/great-kyle-escape-label.webp" width="320" height="240" alt=""><small>Unity</small>
+          </a>
+          <a class="cart" href="#dogs-quest" aria-label="Dog's Quest, Unity, 2022" data-name="Dog's Quest" data-line="An augmented-reality board game about a dog, a sword and a treasure." data-meta="Unity, 2022" data-src="assets/games/dogs-quest-1.webp" data-alt="The character selection screen: a dog knight with sword and shield" data-pos="50% 50%" style="--bg:#f0d9bd;--ink:#3a1d10">
+            <img src="assets/games/dogs-quest-label.webp" width="320" height="240" alt=""><small>Unity</small>
+          </a>
+          <a class="cart" href="#uhane" aria-label="'Uhane: A Wondering Soul, Unity, 2022" data-name="'Uhane: A Wondering Soul" data-line="A game that connects body and soul on a journey. Global Game Jam 2022." data-meta="Unity, 2022" data-src="assets/games/uhane-3.webp" data-alt="The creature next to a teal portal at sunset" data-pos="50% 65%" style="--bg:#a5e6ec;--ink:#0f2730">
+            <img src="assets/games/uhane-label.webp" width="320" height="240" alt=""><small>Unity</small>
+          </a>
+          <a class="cart" href="#bomb-kids" aria-label="Bomb Kids, Unity, 2022" data-name="Bomb Kids" data-line="A multiplayer game of hot potato, with a bomb." data-meta="Unity, 2022" data-src="assets/games/bomb-kids-3.webp" data-alt="A child with a bomb next to an orange toy" data-pos="50% 60%" style="--bg:#ff8b1f;--ink:#1e0e00">
+            <img src="assets/games/bomb-kids-label.webp" width="320" height="240" alt=""><small>Unity</small>
+          </a>
+          <a class="cart" href="#the-only-way-is-us" aria-label="The Only Way Is Us, Unity, 2021" data-name="The Only Way Is Us" data-line="Local co-op for two on one keyboard, from the myth of Daedalus and Icarus." data-meta="Unity, 2021" data-src="assets/games/the-only-way-is-us-3.webp" data-alt="Icarus glides towards a hanging platform" data-pos="60% 50%" style="--bg:#f5dc9f;--ink:#3b2412">
+            <img src="assets/games/the-only-way-is-us-label.webp" width="320" height="240" alt=""><small>Unity</small>
+          </a>
+        </div>
+      </section>
 
-      <!-- The gear: one tooth per game. It reads the games from the .tile links below. -->
-      <div class="gear">
-        <svg viewBox="-500 -500 1000 1000" aria-hidden="true">
-          <path class="body" d="M-99.0 -412.3L-85.8 -486.5A494 494 0 0 1 85.8 -486.5L99.0 -412.3A424 424 0 0 1 221.5 -361.5L283.3 -404.7A494 494 0 0 1 404.7 -283.3L361.5 -221.5A424 424 0 0 1 412.3 -99.0L486.5 -85.8A494 494 0 0 1 486.5 85.8L412.3 99.0A424 424 0 0 1 361.5 221.5L404.7 283.3A494 494 0 0 1 283.3 404.7L221.5 361.5A424 424 0 0 1 99.0 412.3L85.8 486.5A494 494 0 0 1 -85.8 486.5L-99.0 412.3A424 424 0 0 1 -221.5 361.5L-283.3 404.7A494 494 0 0 1 -404.7 283.3L-361.5 221.5A424 424 0 0 1 -412.3 99.0L-486.5 85.8A494 494 0 0 1 -486.5 -85.8L-412.3 -99.0A424 424 0 0 1 -361.5 -221.5L-404.7 -283.3A494 494 0 0 1 -283.3 -404.7L-221.5 -361.5A424 424 0 0 1 -99.0 -412.3Z"/>
-          <path id="arc" fill="none" d="M-145.2 -326.1A357 357 0 0 1 145.2 -326.1"/>
-          <text data-i="0" transform="rotate(0)"><textPath href="#arc" startOffset="50%">Cinder City</textPath></text>
-          <text data-i="1" transform="rotate(45)"><textPath href="#arc" startOffset="50%">The Unknown Project</textPath></text>
-          <text data-i="2" transform="rotate(90)"><textPath href="#arc" startOffset="50%">Rino's Diner Crime</textPath></text>
-          <text data-i="3" transform="rotate(135)"><textPath href="#arc" startOffset="50%">Great Kyle Escape</textPath></text>
-          <text data-i="4" transform="rotate(180)"><textPath href="#arc" startOffset="50%">Dog's Quest</textPath></text>
-          <text data-i="5" transform="rotate(225)"><textPath href="#arc" startOffset="50%">'Uhane</textPath></text>
-          <text data-i="6" transform="rotate(270)"><textPath href="#arc" startOffset="50%">Bomb Kids</textPath></text>
-          <text data-i="7" transform="rotate(315)"><textPath href="#arc" startOffset="50%">The Only Way Is Us</textPath></text>
-        </svg>
-        <a class="window" href="#cinder-city" aria-label="Open Cinder City"><img src="assets/games/cinder-city-1.webp" alt="A boy in an orange coat in his purple bedroom" style="object-position:38% 60%" fetchpriority="high"></a>
-      </div>
+      <section class="view reel" id="showreel" aria-labelledby="reel-t" hidden>
+        <h2 id="reel-t" class="sr" tabindex="-1">Showreel</h2>
+        <a class="poster" href="https://www.youtube.com/watch?v=v_VkoCV6T7U" data-yt="v_VkoCV6T7U" target="_blank" rel="noopener" aria-label="Play the showreel">
+          <span class="slices">
+            <img src="assets/games/cinder-city-1-800.webp" alt="" loading="lazy" style="object-position:40% 50%">
+            <img src="assets/games/great-kyle-escape-1-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
+            <img src="assets/games/rinos-diner-crime-2-800.webp" alt="" loading="lazy" style="object-position:38% 50%">
+            <img src="assets/games/uhane-1-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
+            <img src="assets/games/the-unknown-project-1-800.webp" alt="" loading="lazy" style="object-position:59% 50%">
+            <img src="assets/games/bomb-kids-2-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
+            <img src="assets/games/dogs-quest-2-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
+            <img src="assets/games/great-kyle-escape-3-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
+          </span>
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></span>
+        </a>
+      </section>
 
-      <div class="now">
-        <div aria-live="polite">
-          <strong>Cinder City</strong>
-          <p>A hand-drawn point-and-click adventure set in an underground city.</p>
+      <section class="view about" id="about" aria-labelledby="about-t" hidden>
+        <h2 id="about-t" tabindex="-1">In love with videogames and technology</h2>
+        <div class="bio">
+          <p>I was a child when I first got my hands on a console. It catapulted me into this wonderful world, and I wanted to understand how it worked.</p>
+          <p>Over the years I have learned programming and game engines like Unity and Unreal Engine, prototyping 3D, 2D, VR and AR game demos.</p>
+          <p>I speak Italian (native) and English (B2).</p>
         </div>
-        <div class="ctrl">
-          <button type="button" id="prev" aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-          <button type="button" id="next" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
-          <a class="open" href="#cinder-city">See this game</a>
+        <ol class="edu">
+          <li>
+            <b>2019 to 2022</b>
+            <h3>NABA, Nuova Accademia di Belle Arti</h3>
+            <p>I learned Unity and Unreal Engine, improved my programming, and learned the work pipeline of a game developer by working in a team on several university projects.</p>
+          </li>
+          <li>
+            <b>2014 to 2019</b>
+            <h3>ITST Enrico Fermi</h3>
+            <p>The basics of mathematics, physics, linear algebra and programming, with languages such as C, C++, C#, HTML, CSS, Java and PHP.</p>
+          </li>
+        </ol>
+        <div class="skills">
+          <h3>The bigger the name, the more at home I am with it</h3>
+          <ul class="s1"><li>Unity</li><li>C#</li></ul>
+          <ul class="s2"><li>Unreal Engine 4 and 5</li><li>C++</li><li>Blueprints</li></ul>
+          <ul class="s3"><li>Git and GitHub</li><li>Autodesk Maya</li><li>Java</li></ul>
+          <ul class="s4"><li>Blender</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li></ul>
+          <p>I have also worked with Arduino, MySQL, Houdini, ZBrush, Character Creator 4 and iClone 8.</p>
+          <a class="btn" href="assets/cv/GIOVANNI_MANCINI_CV.pdf" target="_blank">Download CV</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="work" id="work">
-      <div class="head">
-        <h2>Eight games, two engines</h2>
-        <div class="filter" role="group" aria-label="Filter the games">
-          <button type="button" data-f="" aria-pressed="true">All</button>
-          <button type="button" data-f="unity" aria-pressed="false">Unity</button>
-          <button type="button" data-f="unreal" aria-pressed="false">Unreal Engine</button>
-          <button type="button" data-f="ar" aria-pressed="false">AR</button>
+      <section class="view contact" id="contact" aria-labelledby="contact-t" hidden>
+        <h2 id="contact-t" tabindex="-1">Write to me</h2>
+        <a class="mail" href="mailto:giovannimancini.dev@gmail.com">giovannimancini.dev<wbr>@gmail.com</a>
+        <div class="row">
+          <button class="btn" type="button" id="copy" data-copy="giovannimancini.dev@gmail.com">Copy the address</button>
+          <a href="tel:+393888334159">+39 388 8334159</a>
+          <a href="https://www.linkedin.com/in/giovanni-mancini-1b17a6244/" target="_blank" rel="me noopener">LinkedIn</a>
+          <a href="https://github.com/giovannimancinidev" target="_blank" rel="me noopener">GitHub</a>
+          <a href="https://www.instagram.com/giovanni__mancini" target="_blank" rel="me noopener">Instagram</a>
+          <a href="https://www.twitter.com/giomancini_dev" target="_blank" rel="me noopener">X</a>
         </div>
-      </div>
-      <!-- To add a game: copy one .tile and its <dialog> at the end of the page. -->
-      <div class="tiles">
-      <a class="tile" href="#cinder-city" data-tags="unity" data-dial="38% 60%" style="--span:8;--bg:#df7df2;--ink:#1f0526">
-        <img src="assets/games/cinder-city-1.webp" srcset="assets/games/cinder-city-1-800.webp 800w, assets/games/cinder-city-1.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 67vw" width="1600" height="900" alt="A boy in an orange coat in his purple bedroom" loading="lazy" style="object-position:50% 60%">
-        <div>
-          <h3>Cinder City</h3>
-          <p>A hand-drawn point-and-click adventure set in an underground city.</p>
-          <small>Unity, 2021</small>
-        </div>
-      </a>
-      <a class="tile" href="#the-unknown-project" data-tags="unreal" data-dial="56% 50%" style="--span:4;--bg:#c3c7c1;--ink:#121512">
-        <img src="assets/games/the-unknown-project-1.webp" srcset="assets/games/the-unknown-project-1-800.webp 800w, assets/games/the-unknown-project-1.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="889" alt="Ashlee, a red-haired woman, stands in a concrete hall with an armoured figure behind her" loading="lazy" style="object-position:56% 50%">
-        <div>
-          <h3>The Unknown Project</h3>
-          <p>An action adventure that puts you inside agnosia, a neurological condition.</p>
-          <small>Unreal Engine 5, 2022</small>
-        </div>
-      </a>
-      <a class="tile" href="#rinos-diner-crime" data-tags="unreal" data-dial="50% 50%" style="--span:5;--bg:#c2121c;--ink:#ffffff">
-        <img src="assets/games/rinos-diner-crime-2.webp" srcset="assets/games/rinos-diner-crime-2-800.webp 800w, assets/games/rinos-diner-crime-2.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 42vw" width="1600" height="897" alt="The boy cooks with two guns pointed at him while a quick-time bar runs" loading="lazy" style="object-position:50% 50%">
-        <div>
-          <h3>Rino's Diner Crime</h3>
-          <p>Cook for a mob boss at gunpoint, one quick-time event at a time.</p>
-          <small>Unreal Engine 4, 2022</small>
-        </div>
-      </a>
-      <a class="tile" href="#great-kyle-escape" data-tags="unity" data-dial="50% 80%" style="--span:7;--bg:#1c303c;--ink:#ffffff">
-        <img src="assets/games/great-kyle-escape-2.webp" srcset="assets/games/great-kyle-escape-2-800.webp 800w, assets/games/great-kyle-escape-2.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 58vw" width="1600" height="900" alt="Kyle runs down a blue-lit city street" loading="lazy" style="object-position:50% 70%">
-        <div>
-          <h3>Great Kyle Escape</h3>
-          <p>An infinite runner that reacts to music, played with an Arduino controller.</p>
-          <small>Unity, 2022</small>
-        </div>
-      </a>
-      <a class="tile" href="#dogs-quest" data-tags="unity ar" data-dial="50% 50%" style="--span:4;--bg:#f0d9bd;--ink:#3a1d10">
-        <img src="assets/games/dogs-quest-1.webp" srcset="assets/games/dogs-quest-1-800.webp 800w, assets/games/dogs-quest-1.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="897" alt="The character selection screen: a dog knight with sword and shield" loading="lazy" style="object-position:50% 50%">
-        <div>
-          <h3>Dog's Quest</h3>
-          <p>An augmented-reality board game about a dog, a sword and a treasure.</p>
-          <small>Unity, 2022</small>
-        </div>
-      </a>
-      <a class="tile" href="#uhane" data-tags="unity" data-dial="60% 70%" style="--span:8;--bg:#a5e6ec;--ink:#0f2730">
-        <img src="assets/games/uhane-3.webp" srcset="assets/games/uhane-3-800.webp 800w, assets/games/uhane-3.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 67vw" width="1600" height="900" alt="The creature next to a teal portal at sunset" loading="lazy" style="object-position:50% 65%">
-        <div>
-          <h3>'Uhane: A Wondering Soul</h3>
-          <p>A game that connects body and soul on a journey. Global Game Jam 2022.</p>
-          <small>Unity, 2022</small>
-        </div>
-      </a>
-      <a class="tile" href="#bomb-kids" data-tags="unity" data-dial="55% 60%" style="--span:7;--bg:#ff8b1f;--ink:#1e0e00">
-        <img src="assets/games/bomb-kids-3.webp" srcset="assets/games/bomb-kids-3-800.webp 800w, assets/games/bomb-kids-3.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 58vw" width="1600" height="900" alt="A child with a bomb next to an orange toy" loading="lazy" style="object-position:50% 60%">
-        <div>
-          <h3>Bomb Kids</h3>
-          <p>A multiplayer game of hot potato, with a bomb.</p>
-          <small>Unity, 2022</small>
-        </div>
-      </a>
-      <a class="tile" href="#the-only-way-is-us" data-tags="unity" data-dial="58% 50%" style="--span:5;--bg:#f5dc9f;--ink:#3b2412">
-        <img src="assets/games/the-only-way-is-us-3.webp" srcset="assets/games/the-only-way-is-us-3-800.webp 800w, assets/games/the-only-way-is-us-3.webp 1535w" sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 42vw" width="1535" height="863" alt="Icarus glides towards a hanging platform" loading="lazy" style="object-position:60% 50%">
-        <div>
-          <h3>The Only Way Is Us</h3>
-          <p>Local co-op for two on one keyboard, from the myth of Daedalus and Icarus.</p>
-          <small>Unity, 2021</small>
-        </div>
-      </a>
-      </div>
-    </section>
+      </section>
 
-    <section class="reel" id="showreel">
-      <h2>Showreel</h2>
-      <a class="poster" href="https://www.youtube.com/watch?v=v_VkoCV6T7U" data-yt="v_VkoCV6T7U" target="_blank" rel="noopener" aria-label="Play the showreel">
-        <span class="slices">
-          <img src="assets/games/cinder-city-1-800.webp" alt="" loading="lazy" style="object-position:40% 50%">
-          <img src="assets/games/great-kyle-escape-1-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
-          <img src="assets/games/rinos-diner-crime-2-800.webp" alt="" loading="lazy" style="object-position:38% 50%">
-          <img src="assets/games/uhane-1-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
-          <img src="assets/games/the-unknown-project-1-800.webp" alt="" loading="lazy" style="object-position:59% 50%">
-          <img src="assets/games/bomb-kids-2-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
-          <img src="assets/games/dogs-quest-2-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
-          <img src="assets/games/great-kyle-escape-3-800.webp" alt="" loading="lazy" style="object-position:50% 50%">
-        </span>
-        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></span>
-      </a>
-    </section>
+      <!-- Cinder City -->
+      <section class="view game" id="cinder-city" aria-labelledby="cinder-city-t" style="--bg:#df7df2;--ink:#1f0526" hidden>
+        <div class="shot"><img src="assets/games/cinder-city-1.webp" srcset="assets/games/cinder-city-1-800.webp 800w, assets/games/cinder-city-1.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="900" alt="A boy in an orange coat in his purple bedroom" loading="lazy" style="object-position:50% 100%"></div>
+        <div class="sheet">
+          <h2 id="cinder-city-t" tabindex="-1">Cinder City</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>What I did</dt><dd>I built the point-and-click system and the inventory from scratch.</dd></div>
+              <div><dt>Project</dt><dd>Personal project, 2021</dd></div>
+              <div><dt>Built with</dt><dd>Unity, C#</dd></div>
+            </dl>
+            <a class="btn" href="https://quantum-games-inc.itch.io/cinder-city" target="_blank" rel="noopener">Play it on itch.io</a>
+          </div>
+          <div class="text">
+            <p class="lead">A society forced to live in an underground city for safety and necessity, and a little kid whose curiosity will make him discover long-held secrets.</p>
+            <h3>Story</h3>
+            <p>It’s been over two hundred years since Phoenix Corp. built Cinder City, an underground metropolis where humankind now lives. Phoenix Corp. controls everything in the city, being the major supplier of SHINE, the most important resource to keep it all running: the city as much as the lives that inhabit it. Everything is made out to be perfect by the corporation, but the truth above everyone’s heads is anything but.</p>
+            <p>No one knows anything about the surface nowadays and, save for the tales your grandfather used to put you to sleep with, you are no exception. Stories about stars, sunlight and oceans, animals you are not sure if he made up or not. All you know is that, for as long as you can remember, your dream was to see it all, and there was only one place where you could start to seek answers: Phoenix Corp.’s headquarters.</p>
+            <h3>Mechanics and features</h3>
+            <ul>
+              <li>Move and interact with the world through a click of the mouse</li>
+              <li>Interact with the scene to pick up items and trigger animations</li>
+              <li>Solve puzzles to unlock your way</li>
+              <li>Craft new configurations for the Omnikey</li>
+              <li>Find collectables that expand on the story</li>
+              <li>Use stealth or tricks to avoid guards</li>
+              <li>Discover plenty of easter eggs (can you find them all?)</li>
+            </ul>
+            <h3>Controls</h3>
+            <p>Left mouse button: interact with the world around you. Be sure to explore, there are many surprises waiting.</p>
+            <p>Right mouse button: equip an object from the Inventory tab when you need a specific item to unlock your way.</p>
+            <p>Crafting: drag items from the Inventory slots to the Crafting slots on the left to build new Omnikey configurations. To take them apart, drag the simple items back.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/cinder-city-2.webp" srcset="assets/games/cinder-city-2-800.webp 800w, assets/games/cinder-city-2.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="A street of crooked wooden buildings behind construction tape" loading="lazy">
+          <img src="assets/games/cinder-city-3.webp" srcset="assets/games/cinder-city-3-800.webp 800w, assets/games/cinder-city-3.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="The boy and a stout man outside a building with a hanging banner" loading="lazy">
+          <img src="assets/games/cinder-city-cover.webp" srcset="assets/games/cinder-city-cover-800.webp 800w, assets/games/cinder-city-cover.webp 1042w" sizes="(max-width:640px) 100vw, 26vw" width="1042" height="586" alt="The Cinder City logo, with a clockwork gear for the C" loading="lazy">
+        </div>
+        <a class="next" href="#the-unknown-project" style="--bg:#c3c7c1;--ink:#121512"><span>Next game</span> The Unknown Project</a>
+      </section>
 
-    <section class="about" id="about">
-      <h2>In love with videogames and technology</h2>
-      <div class="bio">
-        <p>I was a child when I first got my hands on a console. It catapulted me into this wonderful world, and I wanted to understand how it worked.</p>
-        <p>Over the years I have learned programming and game engines like Unity and Unreal Engine, prototyping 3D, 2D, VR and AR game demos.</p>
-        <p>I speak Italian (native) and English (B2).</p>
-      </div>
-      <ol class="edu">
-        <li>
-          <b>2019 to 2022</b>
-          <h3>NABA, Nuova Accademia di Belle Arti</h3>
-          <p>I learned Unity and Unreal Engine, improved my programming, and learned the work pipeline of a game developer by working in a team on several university projects.</p>
-        </li>
-        <li>
-          <b>2014 to 2019</b>
-          <h3>ITST Enrico Fermi</h3>
-          <p>The basics of mathematics, physics, linear algebra and programming, with languages such as C, C++, C#, HTML, CSS, Java and PHP.</p>
-        </li>
-      </ol>
-      <div class="skills">
-        <h3>The bigger the name, the more at home I am with it</h3>
-        <ul class="s1"><li>Unity</li><li>C#</li></ul>
-        <ul class="s2"><li>Unreal Engine 4 and 5</li><li>C++</li><li>Blueprints</li></ul>
-        <ul class="s3"><li>Git and GitHub</li><li>Autodesk Maya</li><li>Java</li></ul>
-        <ul class="s4"><li>Blender</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li></ul>
-        <p>I have also worked with Arduino, MySQL, Houdini, ZBrush, Character Creator 4 and iClone 8.</p>
-      </div>
-    </section>
+      <!-- The Unknown Project -->
+      <section class="view game" id="the-unknown-project" aria-labelledby="the-unknown-project-t" style="--bg:#c3c7c1;--ink:#121512" hidden>
+        <div class="shot"><img src="assets/games/the-unknown-project-1.webp" srcset="assets/games/the-unknown-project-1-800.webp 800w, assets/games/the-unknown-project-1.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="889" alt="Ashlee, a red-haired woman, stands in a concrete hall with an armoured figure behind her" loading="lazy" style="object-position:56% 50%"></div>
+        <div class="sheet">
+          <h2 id="the-unknown-project-t" tabindex="-1">The Unknown Project</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>What I did</dt><dd>I took care of every aspect of the player controller.</dd></div>
+              <div><dt>Project</dt><dd>Thesis project, 2022</dd></div>
+              <div><dt>Built with</dt><dd>Unreal Engine 5, Blueprints</dd></div>
+            </dl>
+          </div>
+          <div class="text">
+            <p class="lead">An action adventure in Unreal Engine 5, exploratory and built around environmental puzzles.</p>
+            <h3>About the project</h3>
+            <p>The project was born as an academic thesis. It explores the theme of pathologies in video games and the bonds that form around them, and looks for new creative ground on the design side while giving a voice to people who want their illness to be better known.</p>
+            <h3>Story concept</h3>
+            <p>Ashlee finds herself in a place that is familiar, anonymous and disorienting at the same time. A ladder can allow her to escape, but only if it is made accessible: not a simple act, given that even the simplest of steps can make the tracks she just followed disappear.</p>
+            <p>What do these walls hide? Will it be possible to find your bearings?</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/the-unknown-project-2.webp" srcset="assets/games/the-unknown-project-2-800.webp 800w, assets/games/the-unknown-project-2.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="889" alt="Ashlee walks into a dark concrete room holding a teal light" loading="lazy">
+          <img src="assets/games/the-unknown-project-3.webp" srcset="assets/games/the-unknown-project-3-800.webp 800w, assets/games/the-unknown-project-3.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="885" alt="Ashlee faces the armoured figure, her light raised" loading="lazy">
+          <img src="assets/games/the-unknown-project-cover.webp" srcset="assets/games/the-unknown-project-cover-800.webp 800w, assets/games/the-unknown-project-cover.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="889" alt="The Unknown Project title in white on black" loading="lazy">
+        </div>
+        <a class="next" href="#rinos-diner-crime" style="--bg:#c2121c;--ink:#ffffff"><span>Next game</span> Rino's Diner Crime</a>
+      </section>
 
-    <section class="contact" id="contact">
-      <h2>Write to me</h2>
-      <a class="mail" href="mailto:giovannimancini.dev@gmail.com">giovannimancini.dev<wbr>@gmail.com</a>
-      <div class="row">
-        <button class="btn" type="button" id="copy" data-copy="giovannimancini.dev@gmail.com">Copy the address</button>
-        <a href="tel:+393888334159">+39 388 8334159</a>
-        <a href="https://www.linkedin.com/in/giovanni-mancini-1b17a6244/" target="_blank" rel="me noopener">LinkedIn</a>
-        <a href="https://github.com/giovannimancinidev" target="_blank" rel="me noopener">GitHub</a>
-        <a href="https://www.instagram.com/giovanni__mancini" target="_blank" rel="me noopener">Instagram</a>
-        <a href="https://www.twitter.com/giomancini_dev" target="_blank" rel="me noopener">X</a>
-      </div>
-      <footer>Giovanni Mancini, Milan, Italy</footer>
-    </section>
+      <!-- Rino's Diner Crime -->
+      <section class="view game" id="rinos-diner-crime" aria-labelledby="rinos-diner-crime-t" style="--bg:#c2121c;--ink:#ffffff" hidden>
+        <div class="shot"><img src="assets/games/rinos-diner-crime-2.webp" srcset="assets/games/rinos-diner-crime-2-800.webp 800w, assets/games/rinos-diner-crime-2.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="897" alt="The boy cooks with two guns pointed at him while a quick-time bar runs" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="sheet">
+          <h2 id="rinos-diner-crime-t" tabindex="-1">Rino's Diner Crime</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>What I did</dt><dd>I created and programmed every quick-time event and tied it to the UI.</dd></div>
+              <div><dt>Project</dt><dd>Exam project, 2022</dd></div>
+              <div><dt>Built with</dt><dd>Unreal Engine 4, Blueprints</dd></div>
+            </dl>
+          </div>
+          <div class="text">
+            <p class="lead">Sant’Andrea, 1980. Don Romero is released after 30 years in prison, and the first thing he wants is his favourite dish at his trusted diner.</p>
+            <h3>Story</h3>
+            <p>When he arrives, his desire is cut short by the passage of time: his beloved diner is now a disused, dilapidated place. Stubborn, he orders his two henchmen to find anyone who may still be able to replicate the recipe and, in case of failure, to execute them.</p>
+            <p>The only surviving “cook” for the recipe turns out to be the grandson of the dish’s inventor, who owned the now defunct diner. Once captured, the boy is forced to prepare the dish in the abandoned diner under threat of death. Ciruzzo’s only hope is to stall until the police arrive.</p>
+            <h3>How it plays</h3>
+            <ul>
+              <li>Choose the recipe based on the ingredients</li>
+              <li>Prepare each ingredient through quick-time events</li>
+              <li>Combine different paths to use up as much time as possible</li>
+              <li>Reach one of 3 endings, based on the time taken: death, unknown, or rescue by the cops</li>
+            </ul>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/rinos-diner-crime-1.webp" srcset="assets/games/rinos-diner-crime-1-800.webp 800w, assets/games/rinos-diner-crime-1.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="Two men point guns at the boy behind the counter of a neon-lit diner" loading="lazy">
+          <img src="assets/games/rinos-diner-crime-3.webp" srcset="assets/games/rinos-diner-crime-3-800.webp 800w, assets/games/rinos-diner-crime-3.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="901" alt="The worktop from above, with a key prompt next to the chopping board" loading="lazy">
+          <img src="assets/games/rinos-diner-crime-cover.webp" width="789" height="439" alt="The Rino's Diner Crime title in red on black" loading="lazy">
+        </div>
+        <a class="next" href="#great-kyle-escape" style="--bg:#1c303c;--ink:#ffffff"><span>Next game</span> Great Kyle Escape</a>
+      </section>
+
+      <!-- Great Kyle Escape -->
+      <section class="view game" id="great-kyle-escape" aria-labelledby="great-kyle-escape-t" style="--bg:#1c303c;--ink:#ffffff" hidden>
+        <div class="shot"><img src="assets/games/great-kyle-escape-2.webp" srcset="assets/games/great-kyle-escape-2-800.webp 800w, assets/games/great-kyle-escape-2.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="900" alt="Kyle runs down a blue-lit city street" loading="lazy" style="object-position:50% 94%"></div>
+        <div class="sheet">
+          <h2 id="great-kyle-escape-t" tabindex="-1">Great Kyle Escape</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
+              <div><dt>Built with</dt><dd>Unity, C#</dd></div>
+            </dl>
+          </div>
+          <div class="text">
+            <p class="lead">Guide a robot to the end of the path, dodging every object in the way with impressive agility and the tilt of an Arduino controller.</p>
+            <h3>The Arduino controller</h3>
+            <p>The board’s gyroscope and potentiometer move Kyle right and left just by tilting the controller. Its microphone records changes in volume: make enough noise and Kyle pirouettes into a pike leap.</p>
+            <h3>Levels driven by music</h3>
+            <p>The obstacles in each level are generated randomly, in time with the song chosen for it. As in a rhythm game, the BPM sets the difficulty: the higher it is, the more obstacles appear and the faster they come.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/great-kyle-escape-1.webp" srcset="assets/games/great-kyle-escape-1-800.webp 800w, assets/games/great-kyle-escape-1.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="Kyle runs down a green-lit city street" loading="lazy">
+          <img src="assets/games/great-kyle-escape-3.webp" srcset="assets/games/great-kyle-escape-3-800.webp 800w, assets/games/great-kyle-escape-3.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="Kyle runs down a red-lit city street" loading="lazy">
+          <img src="assets/games/great-kyle-escape-cover.webp" srcset="assets/games/great-kyle-escape-cover-800.webp 800w, assets/games/great-kyle-escape-cover.webp 1527w" sizes="(max-width:640px) 100vw, 26vw" width="1527" height="860" alt="Kyle, a grey robot with red eyes, next to the game title" loading="lazy">
+        </div>
+        <a class="next" href="#dogs-quest" style="--bg:#f0d9bd;--ink:#3a1d10"><span>Next game</span> Dog's Quest</a>
+      </section>
+
+      <!-- Dog's Quest -->
+      <section class="view game" id="dogs-quest" aria-labelledby="dogs-quest-t" style="--bg:#f0d9bd;--ink:#3a1d10" hidden>
+        <div class="shot"><img src="assets/games/dogs-quest-1.webp" srcset="assets/games/dogs-quest-1-800.webp 800w, assets/games/dogs-quest-1.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="897" alt="The character selection screen: a dog knight with sword and shield" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="sheet">
+          <h2 id="dogs-quest-t" tabindex="-1">Dog's Quest</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>What I did</dt><dd>I was the only programmer on the team: the combat system and everything AR, with Vuforia.</dd></div>
+              <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
+              <div><dt>Built with</dt><dd>Unity, C#</dd></div>
+            </dl>
+          </div>
+          <div class="text">
+            <p class="lead">An AR board game made with Unity, where the player ventures in search of a precious treasure and defeats various enemies along the way.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/dogs-quest-2.webp" srcset="assets/games/dogs-quest-2-800.webp 800w, assets/games/dogs-quest-2.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="897" alt="A dog warrior faces an ogre in a red helmet, with a Fight button" loading="lazy">
+          <img src="assets/games/dogs-quest-3.webp" srcset="assets/games/dogs-quest-3-800.webp 800w, assets/games/dogs-quest-3.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="897" alt="The combat screen, with attack and shield buttons" loading="lazy">
+          <img src="assets/games/dogs-quest-cover.webp" srcset="assets/games/dogs-quest-cover-800.webp 800w, assets/games/dogs-quest-cover.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="The Dog's Quest logo, split by a sword, on wooden boards" loading="lazy">
+        </div>
+        <a class="next" href="#uhane" style="--bg:#a5e6ec;--ink:#0f2730"><span>Next game</span> 'Uhane: A Wondering Soul</a>
+      </section>
+
+      <!-- 'Uhane: A Wondering Soul -->
+      <section class="view game" id="uhane" aria-labelledby="uhane-t" style="--bg:#a5e6ec;--ink:#0f2730" hidden>
+        <div class="shot"><img src="assets/games/uhane-3.webp" srcset="assets/games/uhane-3-800.webp 800w, assets/games/uhane-3.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="900" alt="The creature next to a teal portal at sunset" loading="lazy" style="object-position:50% 65%"></div>
+        <div class="sheet">
+          <h2 id="uhane-t" tabindex="-1">'Uhane: A Wondering Soul</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
+              <div><dt>Built with</dt><dd>Unity, C#</dd></div>
+            </dl>
+            <a class="btn" href="https://globalgamejam.org/2022/games/uhane-wandering-soul-8" target="_blank" rel="noopener">See it on globalgamejam.org</a>
+          </div>
+          <div class="text">
+            <p class="lead">A game that connects body and soul on a journey, made for Global Game Jam 2022.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/uhane-1.webp" srcset="assets/games/uhane-1-800.webp 800w, assets/games/uhane-1.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="A masked creature in a lilac forest of giant mushrooms" loading="lazy">
+          <img src="assets/games/uhane-2.webp" srcset="assets/games/uhane-2-800.webp 800w, assets/games/uhane-2.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="The creature and its glowing soul in a blue spirit world" loading="lazy">
+          <img src="assets/games/uhane-cover.webp" srcset="assets/games/uhane-cover-800.webp 800w, assets/games/uhane-cover.webp 1529w" sizes="(max-width:640px) 100vw, 26vw" width="1529" height="821" alt="The 'Uhane logo over a misty forest" loading="lazy">
+        </div>
+        <a class="next" href="#bomb-kids" style="--bg:#ff8b1f;--ink:#1e0e00"><span>Next game</span> Bomb Kids</a>
+      </section>
+
+      <!-- Bomb Kids -->
+      <section class="view game" id="bomb-kids" aria-labelledby="bomb-kids-t" style="--bg:#ff8b1f;--ink:#1e0e00" hidden>
+        <div class="shot"><img src="assets/games/bomb-kids-3.webp" srcset="assets/games/bomb-kids-3-800.webp 800w, assets/games/bomb-kids-3.webp 1600w" sizes="(max-width:900px) 100vw, 75vw" width="1600" height="900" alt="A child with a bomb next to an orange toy" loading="lazy" style="object-position:50% 60%"></div>
+        <div class="sheet">
+          <h2 id="bomb-kids-t" tabindex="-1">Bomb Kids</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
+              <div><dt>Built with</dt><dd>Unity, C#</dd></div>
+            </dl>
+          </div>
+          <div class="text">
+            <p class="lead">A multiplayer game made with Unity, where players have to get rid of the bomb in the allotted time by passing it to an opponent.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/bomb-kids-1.webp" srcset="assets/games/bomb-kids-1-800.webp 800w, assets/games/bomb-kids-1.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="A child runs through a giant playroom" loading="lazy">
+          <img src="assets/games/bomb-kids-2.webp" srcset="assets/games/bomb-kids-2-800.webp 800w, assets/games/bomb-kids-2.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="A child holding a bomb chases another player" loading="lazy">
+          <img src="assets/games/bomb-kids-cover.webp" srcset="assets/games/bomb-kids-cover-800.webp 800w, assets/games/bomb-kids-cover.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="The Bomb Kids logo in a playroom, next to a toy chest" loading="lazy">
+        </div>
+        <a class="next" href="#the-only-way-is-us" style="--bg:#f5dc9f;--ink:#3b2412"><span>Next game</span> The Only Way Is Us</a>
+      </section>
+
+      <!-- The Only Way Is Us -->
+      <section class="view game" id="the-only-way-is-us" aria-labelledby="the-only-way-is-us-t" style="--bg:#f5dc9f;--ink:#3b2412" hidden>
+        <div class="shot"><img src="assets/games/the-only-way-is-us-3.webp" srcset="assets/games/the-only-way-is-us-3-800.webp 800w, assets/games/the-only-way-is-us-3.webp 1535w" sizes="(max-width:900px) 100vw, 75vw" width="1535" height="863" alt="Icarus glides towards a hanging platform" loading="lazy" style="object-position:60% 50%"></div>
+        <div class="sheet">
+          <h2 id="the-only-way-is-us-t" tabindex="-1">The Only Way Is Us</h2>
+          <div class="facts">
+            <dl>
+              <div><dt>Project</dt><dd>Personal project, 2021</dd></div>
+              <div><dt>Built with</dt><dd>Unity, C#</dd></div>
+            </dl>
+            <a class="btn" href="https://quantum-games-inc.itch.io/the-only-way-is-us" target="_blank" rel="noopener">Play it on itch.io</a>
+          </div>
+          <div class="text">
+            <p class="lead">A 2D local co-op adventure where two players help each other to try and escape the Labyrinth.</p>
+            <h3>Story</h3>
+            <p>On King Minos’ orders, the Greek inventor Daedalus built the Labyrinth, a complex prison created to contain the Minotaur. Once it was finished, since he was the only one to know its complete layout, King Minos decided to imprison the inventor and his son, Icarus, inside his own creation.</p>
+            <p>To escape, Daedalus is now trying to build large wings out of bird feathers and wax. But even for a genius like him it may take some trial and error before figuring out what works best...</p>
+            <h3>Mechanics and features</h3>
+            <ul>
+              <li>Play together on the same keyboard (WASD and arrow keys)</li>
+              <li>Collaborate to solve environmental puzzles</li>
+            </ul>
+            <h3>About the project</h3>
+            <p>A game-jam-like exam in which we had to follow a theme and respect the chosen diversifiers during the whole development process.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/games/the-only-way-is-us-1.webp" srcset="assets/games/the-only-way-is-us-1-800.webp 800w, assets/games/the-only-way-is-us-1.webp 1536w" sizes="(max-width:640px) 100vw, 26vw" width="1536" height="862" alt="Daedalus and Icarus at the start of a level" loading="lazy">
+          <img src="assets/games/the-only-way-is-us-2.webp" srcset="assets/games/the-only-way-is-us-2-800.webp 800w, assets/games/the-only-way-is-us-2.webp 1542w" sizes="(max-width:640px) 100vw, 26vw" width="1542" height="861" alt="Daedalus holding a hammer near a pit of spikes" loading="lazy">
+          <img src="assets/games/the-only-way-is-us-cover.webp" srcset="assets/games/the-only-way-is-us-cover-800.webp 800w, assets/games/the-only-way-is-us-cover.webp 1600w" sizes="(max-width:640px) 100vw, 26vw" width="1600" height="900" alt="The Only Way Is Us title above a winged figure, between Greek key borders" loading="lazy">
+        </div>
+        <a class="next" href="#cinder-city" style="--bg:#df7df2;--ink:#1f0526"><span>Next game</span> Cinder City</a>
+      </section>
+
+    </div>
+
+    <p class="hints" aria-hidden="true"></p>
+    <div class="boot" aria-hidden="true"><b>Giovanni Mancini</b></div>
   </main>
 
-  <!-- Cinder City -->
-  <dialog id="cinder-city" aria-labelledby="cinder-city-t" style="--bg:#df7df2;--ink:#1f0526">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/cinder-city-1.webp" srcset="assets/games/cinder-city-1-800.webp 800w, assets/games/cinder-city-1.webp 1600w" sizes="100vw" width="1600" height="900" alt="A boy in an orange coat in his purple bedroom" loading="lazy" style="object-position:50% 60%"></div>
-    <div class="sheet">
-      <h2 id="cinder-city-t">Cinder City</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>What I did</dt><dd>I built the point-and-click system and the inventory from scratch.</dd></div>
-          <div><dt>Project</dt><dd>Personal project, 2021</dd></div>
-          <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-        </dl>
-        <a class="btn" href="https://quantum-games-inc.itch.io/cinder-city" target="_blank" rel="noopener">Play it on itch.io</a>
-      </div>
-      <div class="text">
-        <p class="lead">A society forced to live in an underground city for safety and necessity, and a little kid whose curiosity will make him discover long-held secrets.</p>
-        <h3>Story</h3>
-        <p>It’s been over two hundred years since Phoenix Corp. built Cinder City, an underground metropolis where humankind now lives. Phoenix Corp. controls everything in the city, being the major supplier of SHINE, the most important resource to keep it all running: the city as much as the lives that inhabit it. Everything is made out to be perfect by the corporation, but the truth above everyone’s heads is anything but.</p>
-        <p>No one knows anything about the surface nowadays and, save for the tales your grandfather used to put you to sleep with, you are no exception. Stories about stars, sunlight and oceans, animals you are not sure if he made up or not. All you know is that, for as long as you can remember, your dream was to see it all, and there was only one place where you could start to seek answers: Phoenix Corp.’s headquarters.</p>
-        <h3>Mechanics and features</h3>
-        <ul>
-          <li>Move and interact with the world through a click of the mouse</li>
-          <li>Interact with the scene to pick up items and trigger animations</li>
-          <li>Solve puzzles to unlock your way</li>
-          <li>Craft new configurations for the Omnikey</li>
-          <li>Find collectables that expand on the story</li>
-          <li>Use stealth or tricks to avoid guards</li>
-          <li>Discover plenty of easter eggs (can you find them all?)</li>
-        </ul>
-        <h3>Controls</h3>
-        <p>Left mouse button: interact with the world around you. Be sure to explore, there are many surprises waiting.</p>
-        <p>Right mouse button: equip an object from the Inventory tab when you need a specific item to unlock your way.</p>
-        <p>Crafting: drag items from the Inventory slots to the Crafting slots on the left to build new Omnikey configurations. To take them apart, drag the simple items back.</p>
-      </div>
+  <!-- The hardware. Keyboard: arrows, A or Enter, B or Esc, L, R. A real controller works too. -->
+  <button class="cap l" type="button" data-k="l" aria-label="L, previous section">L</button>
+  <button class="cap r" type="button" data-k="r" aria-label="R, next section">R</button>
+  <div class="dpad" role="group" aria-label="Directions">
+    <div class="cross">
+      <button type="button" data-k="up" aria-label="Up"></button>
+      <button type="button" data-k="left" aria-label="Left"></button>
+      <button type="button" data-k="right" aria-label="Right"></button>
+      <button type="button" data-k="down" aria-label="Down"></button>
     </div>
-    <div class="shots">
-      <img src="assets/games/cinder-city-2.webp" srcset="assets/games/cinder-city-2-800.webp 800w, assets/games/cinder-city-2.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="A street of crooked wooden buildings behind construction tape" loading="lazy">
-      <img src="assets/games/cinder-city-3.webp" srcset="assets/games/cinder-city-3-800.webp 800w, assets/games/cinder-city-3.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="The boy and a stout man outside a building with a hanging banner" loading="lazy">
-      <img src="assets/games/cinder-city-cover.webp" srcset="assets/games/cinder-city-cover-800.webp 800w, assets/games/cinder-city-cover.webp 1042w" sizes="(max-width:640px) 100vw, 34vw" width="1042" height="586" alt="The Cinder City logo, with a clockwork gear for the C" loading="lazy">
-    </div>
-    <a class="next" href="#the-unknown-project" style="--bg:#c3c7c1;--ink:#121512"><span>Next game</span> The Unknown Project</a>
-  </dialog>
-
-  <!-- The Unknown Project -->
-  <dialog id="the-unknown-project" aria-labelledby="the-unknown-project-t" style="--bg:#c3c7c1;--ink:#121512">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/the-unknown-project-1.webp" srcset="assets/games/the-unknown-project-1-800.webp 800w, assets/games/the-unknown-project-1.webp 1600w" sizes="100vw" width="1600" height="889" alt="Ashlee, a red-haired woman, stands in a concrete hall with an armoured figure behind her" loading="lazy" style="object-position:56% 50%"></div>
-    <div class="sheet">
-      <h2 id="the-unknown-project-t">The Unknown Project</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>What I did</dt><dd>I took care of every aspect of the player controller.</dd></div>
-          <div><dt>Project</dt><dd>Thesis project, 2022</dd></div>
-          <div><dt>Built with</dt><dd>Unreal Engine 5, Blueprints</dd></div>
-        </dl>
-      </div>
-      <div class="text">
-        <p class="lead">An action adventure in Unreal Engine 5, exploratory and built around environmental puzzles.</p>
-        <h3>About the project</h3>
-        <p>The project was born as an academic thesis. It explores the theme of pathologies in video games and the bonds that form around them, and looks for new creative ground on the design side while giving a voice to people who want their illness to be better known.</p>
-        <h3>Story concept</h3>
-        <p>Ashlee finds herself in a place that is familiar, anonymous and disorienting at the same time. A ladder can allow her to escape, but only if it is made accessible: not a simple act, given that even the simplest of steps can make the tracks she just followed disappear.</p>
-        <p>What do these walls hide? Will it be possible to find your bearings?</p>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/the-unknown-project-2.webp" srcset="assets/games/the-unknown-project-2-800.webp 800w, assets/games/the-unknown-project-2.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="889" alt="Ashlee walks into a dark concrete room holding a teal light" loading="lazy">
-      <img src="assets/games/the-unknown-project-3.webp" srcset="assets/games/the-unknown-project-3-800.webp 800w, assets/games/the-unknown-project-3.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="885" alt="Ashlee faces the armoured figure, her light raised" loading="lazy">
-      <img src="assets/games/the-unknown-project-cover.webp" srcset="assets/games/the-unknown-project-cover-800.webp 800w, assets/games/the-unknown-project-cover.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="889" alt="The Unknown Project title in white on black" loading="lazy">
-    </div>
-    <a class="next" href="#rinos-diner-crime" style="--bg:#c2121c;--ink:#ffffff"><span>Next game</span> Rino's Diner Crime</a>
-  </dialog>
-
-  <!-- Rino's Diner Crime -->
-  <dialog id="rinos-diner-crime" aria-labelledby="rinos-diner-crime-t" style="--bg:#c2121c;--ink:#ffffff">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/rinos-diner-crime-2.webp" srcset="assets/games/rinos-diner-crime-2-800.webp 800w, assets/games/rinos-diner-crime-2.webp 1600w" sizes="100vw" width="1600" height="897" alt="The boy cooks with two guns pointed at him while a quick-time bar runs" loading="lazy" style="object-position:50% 50%"></div>
-    <div class="sheet">
-      <h2 id="rinos-diner-crime-t">Rino's Diner Crime</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>What I did</dt><dd>I created and programmed every quick-time event and tied it to the UI.</dd></div>
-          <div><dt>Project</dt><dd>Exam project, 2022</dd></div>
-          <div><dt>Built with</dt><dd>Unreal Engine 4, Blueprints</dd></div>
-        </dl>
-      </div>
-      <div class="text">
-        <p class="lead">Sant’Andrea, 1980. Don Romero is released after 30 years in prison, and the first thing he wants is his favourite dish at his trusted diner.</p>
-        <h3>Story</h3>
-        <p>When he arrives, his desire is cut short by the passage of time: his beloved diner is now a disused, dilapidated place. Stubborn, he orders his two henchmen to find anyone who may still be able to replicate the recipe and, in case of failure, to execute them.</p>
-        <p>The only surviving “cook” for the recipe turns out to be the grandson of the dish’s inventor, who owned the now defunct diner. Once captured, the boy is forced to prepare the dish in the abandoned diner under threat of death. Ciruzzo’s only hope is to stall until the police arrive.</p>
-        <h3>How it plays</h3>
-        <ul>
-          <li>Choose the recipe based on the ingredients</li>
-          <li>Prepare each ingredient through quick-time events</li>
-          <li>Combine different paths to use up as much time as possible</li>
-          <li>Reach one of 3 endings, based on the time taken: death, unknown, or rescue by the cops</li>
-        </ul>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/rinos-diner-crime-1.webp" srcset="assets/games/rinos-diner-crime-1-800.webp 800w, assets/games/rinos-diner-crime-1.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="Two men point guns at the boy behind the counter of a neon-lit diner" loading="lazy">
-      <img src="assets/games/rinos-diner-crime-3.webp" srcset="assets/games/rinos-diner-crime-3-800.webp 800w, assets/games/rinos-diner-crime-3.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="901" alt="The worktop from above, with a key prompt next to the chopping board" loading="lazy">
-      <img src="assets/games/rinos-diner-crime-cover.webp" width="789" height="439" alt="The Rino's Diner Crime title in red on black" loading="lazy">
-    </div>
-    <a class="next" href="#great-kyle-escape" style="--bg:#1c303c;--ink:#ffffff"><span>Next game</span> Great Kyle Escape</a>
-  </dialog>
-
-  <!-- Great Kyle Escape -->
-  <dialog id="great-kyle-escape" aria-labelledby="great-kyle-escape-t" style="--bg:#1c303c;--ink:#ffffff">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/great-kyle-escape-2.webp" srcset="assets/games/great-kyle-escape-2-800.webp 800w, assets/games/great-kyle-escape-2.webp 1600w" sizes="100vw" width="1600" height="900" alt="Kyle runs down a blue-lit city street" loading="lazy" style="object-position:50% 70%"></div>
-    <div class="sheet">
-      <h2 id="great-kyle-escape-t">Great Kyle Escape</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
-          <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-        </dl>
-      </div>
-      <div class="text">
-        <p class="lead">Guide a robot to the end of the path, dodging every object in the way with impressive agility and the tilt of an Arduino controller.</p>
-        <h3>The Arduino controller</h3>
-        <p>The board’s gyroscope and potentiometer move Kyle right and left just by tilting the controller. Its microphone records changes in volume: make enough noise and Kyle pirouettes into a pike leap.</p>
-        <h3>Levels driven by music</h3>
-        <p>The obstacles in each level are generated randomly, in time with the song chosen for it. As in a rhythm game, the BPM sets the difficulty: the higher it is, the more obstacles appear and the faster they come.</p>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/great-kyle-escape-1.webp" srcset="assets/games/great-kyle-escape-1-800.webp 800w, assets/games/great-kyle-escape-1.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="Kyle runs down a green-lit city street" loading="lazy">
-      <img src="assets/games/great-kyle-escape-3.webp" srcset="assets/games/great-kyle-escape-3-800.webp 800w, assets/games/great-kyle-escape-3.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="Kyle runs down a red-lit city street" loading="lazy">
-      <img src="assets/games/great-kyle-escape-cover.webp" srcset="assets/games/great-kyle-escape-cover-800.webp 800w, assets/games/great-kyle-escape-cover.webp 1527w" sizes="(max-width:640px) 100vw, 34vw" width="1527" height="860" alt="Kyle, a grey robot with red eyes, next to the game title" loading="lazy">
-    </div>
-    <a class="next" href="#dogs-quest" style="--bg:#f0d9bd;--ink:#3a1d10"><span>Next game</span> Dog's Quest</a>
-  </dialog>
-
-  <!-- Dog's Quest -->
-  <dialog id="dogs-quest" aria-labelledby="dogs-quest-t" style="--bg:#f0d9bd;--ink:#3a1d10">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/dogs-quest-1.webp" srcset="assets/games/dogs-quest-1-800.webp 800w, assets/games/dogs-quest-1.webp 1600w" sizes="100vw" width="1600" height="897" alt="The character selection screen: a dog knight with sword and shield" loading="lazy" style="object-position:50% 50%"></div>
-    <div class="sheet">
-      <h2 id="dogs-quest-t">Dog's Quest</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>What I did</dt><dd>I was the only programmer on the team: the combat system and everything AR, with Vuforia.</dd></div>
-          <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
-          <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-        </dl>
-      </div>
-      <div class="text">
-        <p class="lead">An AR board game made with Unity, where the player ventures in search of a precious treasure and defeats various enemies along the way.</p>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/dogs-quest-2.webp" srcset="assets/games/dogs-quest-2-800.webp 800w, assets/games/dogs-quest-2.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="897" alt="A dog warrior faces an ogre in a red helmet, with a Fight button" loading="lazy">
-      <img src="assets/games/dogs-quest-3.webp" srcset="assets/games/dogs-quest-3-800.webp 800w, assets/games/dogs-quest-3.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="897" alt="The combat screen, with attack and shield buttons" loading="lazy">
-      <img src="assets/games/dogs-quest-cover.webp" srcset="assets/games/dogs-quest-cover-800.webp 800w, assets/games/dogs-quest-cover.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="The Dog's Quest logo, split by a sword, on wooden boards" loading="lazy">
-    </div>
-    <a class="next" href="#uhane" style="--bg:#a5e6ec;--ink:#0f2730"><span>Next game</span> 'Uhane: A Wondering Soul</a>
-  </dialog>
-
-  <!-- 'Uhane: A Wondering Soul -->
-  <dialog id="uhane" aria-labelledby="uhane-t" style="--bg:#a5e6ec;--ink:#0f2730">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/uhane-3.webp" srcset="assets/games/uhane-3-800.webp 800w, assets/games/uhane-3.webp 1600w" sizes="100vw" width="1600" height="900" alt="The creature next to a teal portal at sunset" loading="lazy" style="object-position:50% 65%"></div>
-    <div class="sheet">
-      <h2 id="uhane-t">'Uhane: A Wondering Soul</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
-          <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-        </dl>
-        <a class="btn" href="https://globalgamejam.org/2022/games/uhane-wandering-soul-8" target="_blank" rel="noopener">See it on globalgamejam.org</a>
-      </div>
-      <div class="text">
-        <p class="lead">A game that connects body and soul on a journey, made for Global Game Jam 2022.</p>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/uhane-1.webp" srcset="assets/games/uhane-1-800.webp 800w, assets/games/uhane-1.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="A masked creature in a lilac forest of giant mushrooms" loading="lazy">
-      <img src="assets/games/uhane-2.webp" srcset="assets/games/uhane-2-800.webp 800w, assets/games/uhane-2.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="The creature and its glowing soul in a blue spirit world" loading="lazy">
-      <img src="assets/games/uhane-cover.webp" srcset="assets/games/uhane-cover-800.webp 800w, assets/games/uhane-cover.webp 1529w" sizes="(max-width:640px) 100vw, 34vw" width="1529" height="821" alt="The 'Uhane logo over a misty forest" loading="lazy">
-    </div>
-    <a class="next" href="#bomb-kids" style="--bg:#ff8b1f;--ink:#1e0e00"><span>Next game</span> Bomb Kids</a>
-  </dialog>
-
-  <!-- Bomb Kids -->
-  <dialog id="bomb-kids" aria-labelledby="bomb-kids-t" style="--bg:#ff8b1f;--ink:#1e0e00">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/bomb-kids-3.webp" srcset="assets/games/bomb-kids-3-800.webp 800w, assets/games/bomb-kids-3.webp 1600w" sizes="100vw" width="1600" height="900" alt="A child with a bomb next to an orange toy" loading="lazy" style="object-position:50% 60%"></div>
-    <div class="sheet">
-      <h2 id="bomb-kids-t">Bomb Kids</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>Project</dt><dd>Personal project, 2022</dd></div>
-          <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-        </dl>
-      </div>
-      <div class="text">
-        <p class="lead">A multiplayer game made with Unity, where players have to get rid of the bomb in the allotted time by passing it to an opponent.</p>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/bomb-kids-1.webp" srcset="assets/games/bomb-kids-1-800.webp 800w, assets/games/bomb-kids-1.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="A child runs through a giant playroom" loading="lazy">
-      <img src="assets/games/bomb-kids-2.webp" srcset="assets/games/bomb-kids-2-800.webp 800w, assets/games/bomb-kids-2.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="A child holding a bomb chases another player" loading="lazy">
-      <img src="assets/games/bomb-kids-cover.webp" srcset="assets/games/bomb-kids-cover-800.webp 800w, assets/games/bomb-kids-cover.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="The Bomb Kids logo in a playroom, next to a toy chest" loading="lazy">
-    </div>
-    <a class="next" href="#the-only-way-is-us" style="--bg:#f5dc9f;--ink:#3b2412"><span>Next game</span> The Only Way Is Us</a>
-  </dialog>
-
-  <!-- The Only Way Is Us -->
-  <dialog id="the-only-way-is-us" aria-labelledby="the-only-way-is-us-t" style="--bg:#f5dc9f;--ink:#3b2412">
-    <button class="close" type="button">Close</button>
-    <div class="shot"><img src="assets/games/the-only-way-is-us-3.webp" srcset="assets/games/the-only-way-is-us-3-800.webp 800w, assets/games/the-only-way-is-us-3.webp 1535w" sizes="100vw" width="1535" height="863" alt="Icarus glides towards a hanging platform" loading="lazy" style="object-position:60% 50%"></div>
-    <div class="sheet">
-      <h2 id="the-only-way-is-us-t">The Only Way Is Us</h2>
-      <div class="facts">
-        <dl>
-          <div><dt>Project</dt><dd>Personal project, 2021</dd></div>
-          <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-        </dl>
-        <a class="btn" href="https://quantum-games-inc.itch.io/the-only-way-is-us" target="_blank" rel="noopener">Play it on itch.io</a>
-      </div>
-      <div class="text">
-        <p class="lead">A 2D local co-op adventure where two players help each other to try and escape the Labyrinth.</p>
-        <h3>Story</h3>
-        <p>On King Minos’ orders, the Greek inventor Daedalus built the Labyrinth, a complex prison created to contain the Minotaur. Once it was finished, since he was the only one to know its complete layout, King Minos decided to imprison the inventor and his son, Icarus, inside his own creation.</p>
-        <p>To escape, Daedalus is now trying to build large wings out of bird feathers and wax. But even for a genius like him it may take some trial and error before figuring out what works best...</p>
-        <h3>Mechanics and features</h3>
-        <ul>
-          <li>Play together on the same keyboard (WASD and arrow keys)</li>
-          <li>Collaborate to solve environmental puzzles</li>
-        </ul>
-        <h3>About the project</h3>
-        <p>A game-jam-like exam in which we had to follow a theme and respect the chosen diversifiers during the whole development process.</p>
-      </div>
-    </div>
-    <div class="shots">
-      <img src="assets/games/the-only-way-is-us-1.webp" srcset="assets/games/the-only-way-is-us-1-800.webp 800w, assets/games/the-only-way-is-us-1.webp 1536w" sizes="(max-width:640px) 100vw, 34vw" width="1536" height="862" alt="Daedalus and Icarus at the start of a level" loading="lazy">
-      <img src="assets/games/the-only-way-is-us-2.webp" srcset="assets/games/the-only-way-is-us-2-800.webp 800w, assets/games/the-only-way-is-us-2.webp 1542w" sizes="(max-width:640px) 100vw, 34vw" width="1542" height="861" alt="Daedalus holding a hammer near a pit of spikes" loading="lazy">
-      <img src="assets/games/the-only-way-is-us-cover.webp" srcset="assets/games/the-only-way-is-us-cover-800.webp 800w, assets/games/the-only-way-is-us-cover.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1600" height="900" alt="The Only Way Is Us title above a winged figure, between Greek key borders" loading="lazy">
-    </div>
-    <a class="next" href="#cinder-city" style="--bg:#df7df2;--ink:#1f0526"><span>Next game</span> Cinder City</a>
-  </dialog>
-
-  <script src="assets/js/script.js"></script>
+  </div>
+  <div class="ab">
+    <button type="button" data-k="b" aria-label="B, back">B</button>
+    <button type="button" data-k="a" aria-label="A, confirm">A</button>
+  </div>
+  <button class="sound" type="button" id="sound" role="switch" aria-checked="false"><i></i>Sound</button>
+  <i class="speaker"></i>
+</div>
+<script src="assets/js/script.js"></script>
 </body>
 </html>
