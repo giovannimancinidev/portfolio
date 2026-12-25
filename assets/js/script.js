@@ -4,225 +4,209 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const CLEAR = ['#dfe6ea', '#15181b'];    // the shell outside the games: clear plastic
 
-  const views = $$('.view'), tabs = $$('nav a[href^="#"]');
-  const carts = $$('.cart'), row = $('.carts'), stage = $('.stage');
-  const isGame = v => v.classList.contains('game');
-  let view = $('#games'), picked = 0;
-
-  const paint = ([shell, trim]) => {
-    root.style.setProperty('--shell', shell);
-    root.style.setProperty('--trim', trim);
-    $('meta[name=theme-color]').content = shell;
+  // Runs a DOM change as a View Transition where the browser has them.
+  const morph = change => {
+    if (!document.startViewTransition || calm.matches) { change(); return Promise.resolve(); }
+    return document.startViewTransition(change).finished.catch(() => {});
   };
-  const colours = el => [el.style.getPropertyValue('--bg'), el.style.getPropertyValue('--ink')];
 
-  /* ---------- hints: what the buttons do right now ---------- */
-  const PAD = arms => `<svg viewBox="0 0 22 22"><path fill="#7d838b" d="M8 1h6v7h7v6h-7v7H8v-7H1V8h7z"/><path fill="#fff" d="${arms}"/></svg>`;
-  const ACROSS = PAD('M1 8h6v6H1zM15 8h6v6h-6z'), DOWN = PAD('M8 1h6v6H8zM8 15h6v6H8z');
-  function hints() {
-    const h = [];
-    if (view.id === 'games') h.push(['pad', ACROSS, 'Choose a game'], ['', '<b>A</b>', 'Open']);
-    else if (isGame(view)) h.push(['pad opt', DOWN, 'Scroll'], ['opt', ACROSS, 'Other games'], ['', '<b>B</b>', 'Back'], ['', '<b>A</b>', $('.facts .btn', view) ? 'Visit its page' : 'Next game']);
-    else if (view.id === 'showreel') h.push(['', '<b>B</b>', 'Back'], ['', '<b>A</b>', 'Play']);
-    else if (view.id === 'about') h.push(['pad', DOWN, 'Scroll'], ['', '<b>B</b>', 'Back'], ['', '<b>A</b>', 'Open the CV']);
-    else h.push(['', '<b>B</b>', 'Back'], ['', '<b>A</b>', 'Copy the address']);
-    $('.hints').innerHTML = h.map(([c, icon, text]) => `<span class="${c}">${icon}${text}</span>`).join('');
-  }
+  /* ---------- home: the tiles ---------- */
+  const home = $('.home'), row = $('.row'), tiles = $$('.tile'), art = $('.art');
+  const me = $('#me'), info = $('#pick');
+  let picked = 0;
+  tiles.forEach((t, i) => t.style.setProperty('--i', i));
+  const heroOf = t => `assets/games/${t.hash ? t.hash.slice(1) : 'home'}-hero.webp`;
 
-  /* ---------- home: choosing a cartridge ---------- */
-  function pick(i, dir = Math.sign(i - picked)) {
-    i = (i + carts.length) % carts.length;
-    const c = carts[i];
-    carts.forEach(x => x.classList.toggle('on', x === c));
-    if (view.id === 'games') paint(colours(c));
-    const left = c.offsetLeft - row.offsetLeft;
-    row.scrollTo({ left: left - (row.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  function pick(i) {
+    i = Math.max(0, Math.min(tiles.length - 1, i));
     if (i === picked) return;
     picked = i;
-    $('.info h2').textContent = c.dataset.name;
-    $('.info p span').textContent = c.dataset.line;
-    $('.info small').textContent = c.dataset.meta;
-    $('.open').href = stage.href = c.getAttribute('href');
+    const t = tiles[i], d = t.dataset;
+    tiles.forEach(x => x.classList.toggle('on', x === t));
+    row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    root.style.setProperty('--amb', d.amb);
+    $('meta[name=theme-color]').content = d.amb;
+
+    me.hidden = i !== 0; info.hidden = i === 0;
+    if (i) {
+      $('small', info).textContent = d.meta;
+      $('h2', info).textContent = t.getAttribute('aria-label');
+      $('.line', info).textContent = d.line;
+      $('.role', info).hidden = !d.role;
+      $('.role span', info).textContent = d.role ?? '';
+      $('.open').href = t.getAttribute('href');
+      const out = $('.out');
+      out.hidden = !d.link;
+      if (d.link) { out.href = d.link; out.textContent = d.label; }
+    }
+    const lead = i ? info : me;
+    lead.classList.remove('in'); void lead.offsetWidth; lead.classList.add('in');
 
     const img = new Image();
-    img.src = c.dataset.src; img.alt = ''; img.style.objectPosition = c.dataset.pos;
+    img.src = heroOf(t); img.alt = ''; img.style.objectPosition = d.pos;
     const place = () => {
-      if (picked !== i) return;            // already on another cartridge
-      img.className = dir < 0 ? 'prev-in' : 'next-in';
-      stage.append(img);
-      const old = $$('img', stage).slice(0, -1);
-      setTimeout(() => old.forEach(o => o.remove()), calm.matches ? 0 : 400);
+      if (picked !== i) return;            // already on another tile
+      img.className = 'in';
+      art.append(img);
+      const old = $$('img', art).slice(0, -1);
+      setTimeout(() => old.forEach(o => o.remove()), calm.matches ? 0 : 820);
     };
     img.decode().then(place, place);
   }
-  row.addEventListener('click', e => {     // first press picks, second press opens
-    const c = e.target.closest('.cart');
-    if (!c || c === carts[picked]) return;
-    e.preventDefault(); blip('move'); pick(carts.indexOf(c));
+
+  // Mouse: pointing picks, clicking opens. Touch: the first tap picks, the second opens.
+  let aim = 0;
+  row.addEventListener('pointerover', e => {
+    const t = e.target.closest('.tile');
+    clearTimeout(aim);
+    if (t && e.pointerType === 'mouse') aim = setTimeout(() => pick(tiles.indexOf(t)), 110);
   });
-  row.addEventListener('focusin', e => {   // reached with the Tab key
-    const c = e.target.closest('.cart');
-    if (c?.matches(':focus-visible')) pick(carts.indexOf(c));
+  row.addEventListener('pointerleave', () => clearTimeout(aim));
+  row.addEventListener('click', e => {
+    const i = tiles.indexOf(e.target.closest('.tile'));
+    if (i < 0 || i === picked) return;
+    e.preventDefault(); clearTimeout(aim); pick(i);
+  });
+  row.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) pick(tiles.indexOf(e.target)); });
+  // Fetch the other artworks once the page is quiet, so that changing game is instant.
+  addEventListener('load', () => setTimeout(() => tiles.forEach(t => { new Image().src = heroOf(t); }), 1200));
+
+  /* ---------- all games: gliding ring and filter ---------- */
+  const grid = $('.grid'), cards = $$('.card');
+  const at = e => { const c = e.target.closest('.card'); if (c) cards.forEach(x => x.classList.toggle('at', x === c)); };
+  grid.addEventListener('pointerover', at);
+  grid.addEventListener('focusin', at);
+  $('.filter').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    $$('.filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cards.forEach((c, i) => { c.style.viewTransitionName = `card-${i}`; });
+    morph(() => {
+      const f = b.dataset.f;
+      cards.forEach(c => { c.hidden = !!f && !c.dataset.tags.split(' ').includes(f); c.classList.remove('last'); });
+      grid.classList.toggle('some', !!f);
+      const on = cards.filter(c => !c.hidden);
+      if (f && on.length % 2) on.at(-1).classList.add('last');
+    }).then(() => cards.forEach(c => { c.style.viewTransitionName = ''; }));
   });
 
-  /* ---------- views: the hash names the one on screen ---------- */
-  const wanted = () => views.find(v => v.id === location.hash.slice(1)) ?? $('#games');
-  const seen = el => { const r = el?.getBoundingClientRect(), s = view.getBoundingClientRect(); return r && r.width && r.bottom > s.top && r.top < s.bottom ? el : null; };
-  const picture = v => isGame(v) ? $('.shot img', v) : v.id === 'games' ? $('img:last-of-type', stage) : null;
+  /* ---------- one game: #cinder-city opens <dialog id="cinder-city"> ---------- */
+  const opened = () => $('dialog[open]');
+  const wanted = () => { const el = document.getElementById(location.hash.slice(1)); return el?.matches('dialog') ? el : null; };
+  const seen = el => { const r = el?.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight ? el : null; };
+  const name = (els, on) => { ['shot', 'title'].forEach((n, i) => { if (els[i]) els[i].style.viewTransitionName = on ? n : ''; }); };
+  const partsOf = d => [$('.cover img', d), $('.cover h2', d)];
+  const sourceOf = id => {                 // where a game's picture and title are on the page now
+    if (seen(home) && home.getBoundingClientRect().bottom > innerHeight / 2 && tiles[picked].hash === `#${id}`) return [$('img:last-of-type', art), $('h2', info)];
+    const c = seen($(`.card[href="#${id}"]`));
+    return c ? [$('img', c), $('h3', c)] : [];
+  };
 
   async function route() {
-    const was = view, now = wanted();
+    const was = opened(), now = wanted();
     if (was === now) return;
-    const a = seen(picture(was)), b = picture(now);
-    if (isGame(now)) {                     // lazy pictures in a hidden view never load by themselves
-      b.loading = 'eager';
-      await Promise.race([b.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 500))]);
-      if (view !== was || wanted() !== now) return;
+    if (now) {                             // lazy pictures in a closed dialog never load by themselves
+      const img = partsOf(now)[0];
+      img.loading = 'eager';
+      await Promise.race([img.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 500))]);
+      if (opened() !== was || wanted() !== now) return;
     }
-    const swap = () => {
-      if (a) a.style.viewTransitionName = '';
-      was.hidden = true; now.hidden = false; now.scrollTop = 0;
-      view = now;
-      if (was.id === 'showreel') stop();
-      carts.forEach(c => c.classList.remove('load'));
-      const tab = isGame(now) ? 'games' : now.id;
-      tabs.forEach(t => t.hash === `#${tab}` ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
-      if (isGame(now)) pick(carts.findIndex(c => c.hash === `#${now.id}`));
-      paint(isGame(now) ? colours(now) : now.id === 'games' ? colours(carts[picked]) : CLEAR);
-      hints();
-      if (a && b) b.style.viewTransitionName = 'shot';
-      $('h2[tabindex]', now)?.focus({ preventScroll: true });
-    };
-    if (a && b && document.startViewTransition && !calm.matches) {
-      a.style.viewTransitionName = 'shot';
-      await document.startViewTransition(swap).finished.catch(() => {});
-    } else swap();
-    if (b) b.style.viewTransitionName = '';
+    const a = was ? [] : sourceOf(now.id);
+    let b = [];
+    name(a, true);
+    if (was && !now) name(partsOf(was), true);
+    await morph(() => {
+      name(a, false);
+      if (was) name(partsOf(was), false);
+      was?.close();
+      if (now) { now.showModal(); now.scrollTop = 0; if (a.length) b = partsOf(now); }
+      else b = sourceOf(was.id);
+      name(b, true);
+    });
+    name(b, false);
+  }
+  function leave() {                       // drops the hash and leaves the page where it was
+    if (!opened()) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    route();
   }
   addEventListener('hashchange', route);
-  const go = id => { location.hash = id; };
-
-  /* ---------- the buttons ---------- */
-  const scroll = d => view.scrollBy({ top: d * view.clientHeight * .45, behavior: calm.matches ? 'auto' : 'smooth' });
-  const turnTab = d => {
-    const i = tabs.findIndex(t => t.hasAttribute('aria-current'));
-    go(tabs[(i + d + tabs.length) % tabs.length].hash.slice(1));
-  };
-  const nearGame = d => {
-    const i = carts.findIndex(c => c.hash === `#${view.id}`);
-    go(carts[(i + d + carts.length) % carts.length].hash.slice(1));
-  };
-  // A controller press is no "user gesture" to the browser, so a new tab would be blocked: use this one.
-  const follow = link => navigator.userActivation?.isActive === false ? location.assign(link.href) : link.click();
-  function press(k) {
-    navigator.vibrate?.(8);
-    const home = view.id === 'games', d = { left: -1, up: -1, l: -1 }[k] ?? 1;
-    blip(k === 'a' ? 'ok' : k === 'b' ? 'back' : 'move');
-    if (k === 'l' || k === 'r') return turnTab(d);
-    if (k === 'b') return home ? undefined : go('games');
-    if (k === 'a') {
-      if (home) { carts[picked].classList.add('load'); return setTimeout(() => go(carts[picked].hash.slice(1)), calm.matches ? 0 : 150); }
-      if (isGame(view)) { const link = $('.facts .btn', view); return link ? follow(link) : nearGame(1); }
-      if (view.id === 'showreel') return $('.poster')?.click();
-      if (view.id === 'about') return follow($('nav .cv'));
-      return $('#copy').click();
-    }
-    if (home) return pick(picked + d, d);
-    if (k === 'up' || k === 'down') return scroll(d);
-    return isGame(view) ? nearGame(d) : turnTab(d);
-  }
-
-  const light = (k, on) => $(`[data-k=${k}]`).classList.toggle('on', on);
-  let wait = 0;
-  const release = () => { clearTimeout(wait); $$('[data-k].on').forEach(b => b.classList.remove('on')); };
-  $$('[data-k]').forEach(b => {
-    const k = b.dataset.k, repeats = /up|down|left|right/.test(k);
-    b.addEventListener('pointerdown', e => {
-      if (e.button) return;
-      release(); light(k, true);
-      if (k === 'a') return;               // A may open a link: on touch that is allowed on release only
-      press(k);
-      const again = () => { press(k); wait = setTimeout(again, 260); };
-      if (repeats) wait = setTimeout(again, 480);
-    });
-    b.addEventListener('click', e => { if (!e.detail || k === 'a') press(k); });   // no detail: Enter, Space, screen readers
-    b.addEventListener('contextmenu', e => e.preventDefault());
+  $$('dialog').forEach(d => {
+    d.addEventListener('cancel', e => { e.preventDefault(); leave(); });
+    $('.close', d).addEventListener('click', leave);
   });
-  for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, release);
+  const nearGame = d => {
+    const ids = $$('dialog').map(x => x.id), i = ids.indexOf(opened().id);
+    location.hash = ids[(i + d + ids.length) % ids.length];
+  };
 
-  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', a: 'a', Enter: 'a', b: 'b', Escape: 'b', l: 'l', r: 'r' };
+  /* ---------- keys ---------- */
+  const atHome = () => scrollY < innerHeight * .5;
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
-    if (!k || (e.key === 'Enter' && e.target.closest('a, button'))) return;
-    if (e.repeat && !/Arrow/.test(e.key)) return;
-    e.preventDefault(); light(k, true); press(k);
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (d && opened()) { if (!e.repeat) nearGame(d); }
+    else if (d && atHome()) { e.preventDefault(); pick(picked + d); if (document.activeElement.matches('.tile')) tiles[picked].focus({ preventScroll: true }); }
+    else if (e.key === 'Enter' && picked && atHome() && !opened() && document.activeElement === document.body) location.hash = tiles[picked].hash;
   });
-  addEventListener('keyup', release);
 
   /* ---------- a real controller ---------- */
   const held = {};
   let polling = false;
+  function press(k) {
+    const box = opened() ?? root, d = k === 'left' || k === 'up' ? -1 : 1;
+    if (k === 'b') return opened() ? leave() : scrollTo({ top: 0 });
+    if (k === 'up' || k === 'down') return box.scrollBy({ top: d * innerHeight * .6, behavior: calm.matches ? 'auto' : 'smooth' });
+    if (k === 'a') { if (!opened() && atHome() && picked) location.hash = tiles[picked].hash; return; }
+    if (opened()) nearGame(d); else if (atHome()) pick(picked + d);
+  }
   function poll() {
     const p = [...navigator.getGamepads()].find(Boolean);
-    if (!p) { polling = false; release(); return; }
+    if (!p) { polling = false; return; }
     const b = i => p.buttons[i]?.pressed, x = p.axes[0] ?? 0, y = p.axes[1] ?? 0, t = performance.now();
-    const now = { a: b(0), b: b(1), l: b(4), r: b(5), up: b(12) || y < -.6, down: b(13) || y > .6, left: b(14) || x < -.6, right: b(15) || x > .6 };
+    const now = { a: b(0), b: b(1), up: b(12) || y < -.6, down: b(13) || y > .6, left: b(14) || x < -.6, right: b(15) || x > .6 };
     for (const k in now) {
-      if (now[k] && !held[k]) { held[k] = t + 420; light(k, true); press(k); }
-      else if (now[k] && t > held[k] && k.length > 2) { held[k] = t + 220; press(k); }
-      else if (!now[k] && held[k]) { held[k] = 0; light(k, false); }
+      if (now[k] && !held[k]) { held[k] = t + 420; press(k); }
+      else if (now[k] && k.length > 1 && t > held[k]) { held[k] = t + 200; press(k); }
+      else if (!now[k]) held[k] = 0;
     }
     requestAnimationFrame(poll);
   }
   addEventListener('gamepadconnected', () => {
     if (polling) return;
     polling = true;
-    $('.hints').innerHTML = '<span class="pad">Controller connected</span>';
-    setTimeout(hints, 1800);
+    $('.keys').innerHTML = '<kbd>D-pad</kbd> <span>Choose</span><kbd>A</kbd> <span>Open</span><kbd>B</kbd> <span>Back</span>';
     poll();
   });
 
-  /* ---------- sound: off until the switch on the shell is moved ---------- */
-  const sound = $('#sound');
-  let audio = null;
-  const on = () => sound.getAttribute('aria-checked') === 'true';
-  function blip(kind) {
-    if (!on()) return;
-    try {
-      audio ??= new AudioContext(); audio.resume();
-      const notes = { move: [520], ok: [660, 990], back: [440, 294] }[kind];
-      notes.forEach((f, i) => {
-        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .065;
-        o.type = 'square'; o.frequency.value = f;
-        g.gain.setValueAtTime(.045, t); g.gain.exponentialRampToValueAtTime(.0001, t + .075);
-        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .08);
-      });
-    } catch { /* no audio here */ }
-  }
-  const setSound = v => sound.setAttribute('aria-checked', v);
-  try { setSound(localStorage.getItem('sound') === 'on'); } catch { /* storage may be blocked */ }
-  sound.addEventListener('click', () => {
-    setSound(!on()); blip('ok');
-    try { localStorage.setItem('sound', on() ? 'on' : 'off'); } catch { /* same */ }
-  });
+  /* ---------- the bar: current section and time in Milan ---------- */
+  const links = $$('nav a'), inView = new Map();
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => inView.set(e.target.id, e.isIntersecting));
+    const on = links.find(a => inView.get(a.hash.slice(1)));
+    links.forEach(a => a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  links.forEach(a => spy.observe($(a.hash)));
+  const clock = $('.clock time'), time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+  const tick = () => { clock.textContent = time.format(new Date()); };
+  tick(); setInterval(tick, 5000);
 
   /* ---------- showreel: the YouTube player loads only on request ---------- */
   const poster = $('.poster');
-  poster.addEventListener('click', e => {
+  function play() {
     // Inside another site's frame YouTube may be blocked: there it stays a plain link.
-    if (window.top !== window) return;
-    e.preventDefault();
+    if (window.top !== window || !poster.isConnected) return false;
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${poster.dataset.yt}?autoplay=1&rel=0`;
     f.title = 'Showreel';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     poster.replaceWith(f);
-  });
-  function stop() { $('.reel iframe')?.replaceWith(poster); }
+    return true;
+  }
+  poster.addEventListener('click', e => { if (play()) e.preventDefault(); });
+  $('[data-play]').addEventListener('click', play);
 
   /* ---------- copy the email ---------- */
   const copy = $('#copy'), label = copy.textContent;
@@ -232,8 +216,5 @@
     setTimeout(() => { copy.textContent = label; }, 2200);
   });
 
-  /* ---------- power on ---------- */
-  carts[0].classList.add('on');
-  hints();
-  if (wanted() !== view) { root.classList.add('deep'); route(); }
+  if (wanted()) route();
 }
